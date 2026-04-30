@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Gallery Backend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        h1 { margin-bottom: 30px; font-size: 2.5em; }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #45a049; }
+        .btn-secondary { background: #2196F3; }
+        .btn-secondary:hover { background: #0b7dda; }
+        .status { margin-top: 20px; font-size: 14px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Art Gallery Backend</h1>
+        <p>Welcome to your Art Gallery Management System</p>
+
+        <a href="/login.html" class="btn">Admin Login</a>
+        <a href="/admin.html" class="btn btn-secondary">Admin Dashboard</a>
+        <a href="/h2-console" class="btn" target="_blank" style="background: #FF9800;">Database Console</a>
+
+        <div class="status">
+            <p>✅ Backend Status: <span id="status">Checking...</span></p>
+            <p>🌐 API Base: http://localhost:1234</p>
+        </div>
+    </div>
+
+    <script>
+        // Check backend status
+        fetch('/health')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').textContent = data.status === 'UP' ? 'Running' : 'Down';
+                document.getElementById('status').style.color = data.status === 'UP' ? '#4CAF50' : '#f44336';
+            })
+            .catch(error => {
+                document.getElementById('status').textContent = 'Error';
+                document.getElementById('status').style.color = '#f44336';
+            });
+    </script>
+</body>
+</html>
